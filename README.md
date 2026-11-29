@@ -46,8 +46,10 @@ Você vai usar três serviços gratuitos: **GitHub** (o código já está lá), 
 
 1. Acesse **supabase.com** → **Start your project** → entre com o **GitHub**.
 2. **New project**: nome `hotelflow`, crie uma senha forte para o banco (guarde-a) e escolha a região **South America (São Paulo)**. Aguarde ~2 minutos.
-3. Abra o arquivo [`supabase/schema.sql`](supabase/schema.sql) no GitHub, toque nos três pontinhos → **Copy** (ou abra em *Raw* e copie tudo).
-4. No Supabase: **SQL Editor** → **New query** → cole tudo → **Run**. Deve aparecer *Success*.
+3. Crie o banco executando as **8 partes** da pasta [`supabase/setup/`](supabase/setup/), **em ordem** (`parte-01.sql` até `parte-08.sql`). Para cada parte:
+   - abra o arquivo no GitHub e toque no botão **Copy raw file** (ícone de copiar), ou abra em **Raw**, toque e segure → **Selecionar tudo** → **Copiar**;
+   - no Supabase: **SQL Editor** → **New query** → cole → **Run** → deve aparecer *Success*.
+   > Use as partes no celular: o Android corta textos copiados com mais de ~20 mil caracteres, e o arquivo único [`supabase/schema.sql`](supabase/schema.sql) (para computador) tem ~69 mil. Se errar ou repetir uma parte, pode rodar de novo sem problema: o script é idempotente.
 5. Em **Authentication → Sign In / Providers → Email**, **desative "Confirm email"** e salve.
    > O e-mail gratuito do Supabase só envia mensagens para membros da sua conta Supabase. Desativando a confirmação, a equipe consegue criar contas na hora. Para produção com muitos usuários, configure um SMTP próprio (ex.: Resend) em *Authentication → Emails → SMTP* e reative a confirmação.
 6. Em **Project Settings → API** (ou no botão **Connect**), copie:
@@ -72,7 +74,7 @@ Você vai usar três serviços gratuitos: **GitHub** (o código já está lá), 
    - **Site URL**: o endereço da Vercel
    - **Redirect URLs**: adicione `https://SEU-ENDERECO.vercel.app/**`
 
-> **Alternativa automática:** na Vercel, em **Storage → Supabase → Create**, a integração cria o banco e as variáveis sozinha. O build do HotelFlow aplica as migrações automaticamente quando encontra `POSTGRES_URL_NON_POOLING`. Se algo falhar, o app mostra a tela "Banco de dados não encontrado" e basta fazer o passo 1.3–1.4.
+> **Alternativa automática:** na Vercel, em **Storage → Supabase → Create**, a integração cria o banco e as variáveis sozinha. O build do HotelFlow aplica as migrações automaticamente quando encontra `POSTGRES_URL_NON_POOLING`. Se algo falhar, o app mostra a tela "Banco de dados não encontrado" e basta fazer o passo 1.3.
 
 ### 3. Abrir e instalar no Android
 
@@ -101,7 +103,7 @@ npm run dev                  # http://localhost:3000
 | Comando | Para quê |
 |---------|----------|
 | `npm run build` | Aplica migrações (se houver URL do banco) e gera o build |
-| `npm run db:bundle` | Regera `supabase/schema.sql` a partir de `supabase/migrations/` |
+| `npm run db:bundle` | Regera `supabase/schema.sql` e as partes de `supabase/setup/` a partir de `supabase/migrations/` |
 | `npm run db:migrate` | Aplica as migrações usando `DATABASE_URL` |
 | `npm run icons` | Regera os ícones do PWA |
 | `npm run typecheck` | Checagem de tipos |

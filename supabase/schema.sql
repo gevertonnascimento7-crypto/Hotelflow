@@ -1,6 +1,7 @@
 -- =====================================================================
 -- HotelFlow — banco de dados completo (gerado por scripts/bundle-schema.mjs)
 -- Como usar: Supabase → SQL Editor → New query → cole TODO este arquivo → Run.
+-- No celular, prefira as partes menores em supabase/setup/ (parte-01, 02, ...).
 -- É seguro executar novamente: o script é idempotente.
 -- =====================================================================
 
