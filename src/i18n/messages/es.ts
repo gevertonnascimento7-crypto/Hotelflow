@@ -90,6 +90,22 @@ export const es: Messages = {
       "Define NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_ANON_KEY en el panel de Vercel y publica de nuevo.",
     dbTitle: "Base de datos no encontrada",
     dbDesc: "Abre Supabase → SQL Editor, pega el contenido del archivo supabase/schema.sql del proyecto y haz clic en Run.",
+    problems: {
+      missing_url: "No se encontró la variable NEXT_PUBLIC_SUPABASE_URL en el build.",
+      invalid_url: "El valor de NEXT_PUBLIC_SUPABASE_URL no es válido. Usa el Project URL de Supabase, con el formato https://TU-PROYECTO.supabase.co (sin comillas ni espacios).",
+      missing_key: "No se encontró la variable NEXT_PUBLIC_SUPABASE_ANON_KEY en el build.",
+      invalid_key: "El valor de NEXT_PUBLIC_SUPABASE_ANON_KEY no es válido. Copia la clave anon (o publishable) completa de Supabase.",
+      service_key: "Por seguridad, la app se bloqueó: NEXT_PUBLIC_SUPABASE_ANON_KEY contiene la clave secreta (service_role). Cámbiala por la clave anon/publishable y genera una nueva clave secreta en Supabase.",
+    },
+    fixSteps: "En Vercel: Settings → Environment Variables → corrige el valor → Deployments → ⋯ → Redeploy.",
+    healthHint: "Para revisar la configuración, abre /api/health en esta dirección.",
+  },
+  errorPage: {
+    title: "Algo salió mal",
+    desc: "La app encontró un error inesperado. Intenta recargar. Si continúa, borra la caché de la app.",
+    reload: "Recargar",
+    reset: "Borrar caché y recargar",
+    details: "Detalles técnicos",
   },
   auth: {
     tagline: "Todo lo que el equipo del hotel necesita, en un solo lugar.",

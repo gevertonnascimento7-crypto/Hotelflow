@@ -89,6 +89,22 @@ export const ptBR = {
     dbTitle: "Banco de dados não encontrado",
     dbDesc:
       "Abra o Supabase → SQL Editor, cole o conteúdo do arquivo supabase/schema.sql do projeto e clique em Run.",
+    problems: {
+      missing_url: "A variável NEXT_PUBLIC_SUPABASE_URL não foi encontrada no build.",
+      invalid_url: "O valor de NEXT_PUBLIC_SUPABASE_URL é inválido. Use o Project URL do Supabase, no formato https://SEU-PROJETO.supabase.co (sem aspas e sem espaços).",
+      missing_key: "A variável NEXT_PUBLIC_SUPABASE_ANON_KEY não foi encontrada no build.",
+      invalid_key: "O valor de NEXT_PUBLIC_SUPABASE_ANON_KEY é inválido. Copie a chave anon (ou publishable) completa do Supabase.",
+      service_key: "Por segurança, o app foi bloqueado: NEXT_PUBLIC_SUPABASE_ANON_KEY contém a chave secreta (service_role). Troque pela chave anon/publishable e gere uma nova chave secreta no Supabase.",
+    },
+    fixSteps: "Na Vercel: Settings → Environment Variables → corrija o valor → Deployments → ⋯ → Redeploy.",
+    healthHint: "Para conferir a configuração, abra /api/health neste endereço.",
+  },
+  errorPage: {
+    title: "Algo deu errado",
+    desc: "O app encontrou um erro inesperado. Tente recarregar. Se continuar, limpe o cache do app.",
+    reload: "Recarregar",
+    reset: "Limpar cache e recarregar",
+    details: "Detalhes técnicos",
   },
   auth: {
     tagline: "Tudo o que a equipe do hotel precisa, em um só lugar.",

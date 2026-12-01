@@ -76,6 +76,13 @@ Você vai usar três serviços gratuitos: **GitHub** (o código já está lá), 
 
 > **Alternativa automática:** na Vercel, em **Storage → Supabase → Create**, a integração cria o banco e as variáveis sozinha. O build do HotelFlow aplica as migrações automaticamente quando encontra `POSTGRES_URL_NON_POOLING`. Se algo falhar, o app mostra a tela "Banco de dados não encontrado" e basta fazer o passo 1.3.
 
+### Se algo não funcionar
+
+- Abra **`https://SEU-ENDERECO.vercel.app/api/health`**. Ele mostra, sem revelar chaves, se as variáveis estão corretas (`problem: null`), se o Supabase responde (`auth: "ok"`) e se o banco foi criado (`schema: "ok"`).
+- Se o app mostrar **Configuração necessária**, a mensagem diz qual variável corrigir. Depois de corrigir na Vercel é obrigatório fazer **Deployments → ⋯ → Redeploy**: as variáveis `NEXT_PUBLIC_` só entram no app durante o build.
+- `NEXT_PUBLIC_SUPABASE_URL` deve ser exatamente o *Project URL* (`https://xxxx.supabase.co`). `NEXT_PUBLIC_SUPABASE_ANON_KEY` deve ser a chave **anon/publishable** — se a chave secreta for colocada ali, o build é interrompido de propósito para não expô-la.
+- Se a tela ficar presa numa versão antiga, use **Limpar cache e recarregar** na tela de erro.
+
 ### 3. Abrir e instalar no Android
 
 1. Abra o endereço da Vercel no **Chrome**.

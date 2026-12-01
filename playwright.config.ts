@@ -21,7 +21,7 @@ export default defineConfig({
   reporter: [["list"]],
   use: { baseURL, trace: "off", locale: "pt-BR", timezoneId: "America/Sao_Paulo" },
   projects: [
-    { name: "unit", testMatch: /unit\.spec\.ts/ },
+    { name: "unit", testMatch: /(unit|env)\.spec\.ts/ },
     { name: "security", testMatch: /security\.spec\.ts/ },
     { name: "mobile", testMatch: /e2e\.spec\.ts/, use: { ...devices["Pixel 7"], locale: "pt-BR" } },
   ],

@@ -1,19 +1,19 @@
 "use client";
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { publicConfig } from "./env";
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
-
-export const isSupabaseConfigured = Boolean(url && key);
+/** Falso quando as variáveis estão ausentes ou inválidas (o app mostra o diagnóstico). */
+export const isSupabaseConfigured = publicConfig.problem === null;
+export const configProblem = publicConfig.problem;
 
 let client: SupabaseClient | null = null;
 
 /** Cliente único do navegador. A segurança vem das políticas RLS do banco. */
 export function getSupabase(): SupabaseClient {
   if (!client) {
-    if (!url || !key) throw new Error("Supabase não configurado");
-    client = createClient(url, key, {
+    if (!publicConfig.url || !publicConfig.key) throw new Error("Supabase não configurado");
+    client = createClient(publicConfig.url, publicConfig.key, {
       auth: {
         persistSession: true,
         autoRefreshToken: true,

@@ -5,8 +5,8 @@
   "description": "HotelFlow — app (PWA) para equipes de hotéis, resorts e pousadas",
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/migrate.mjs && next build",
-    "build:app": "next build",
+    "build": "node scripts/check-env.mjs && node scripts/migrate.mjs && next build",
+    "build:app": "node scripts/check-env.mjs && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "db:migrate": "node scripts/migrate.mjs --required",

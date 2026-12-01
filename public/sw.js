@@ -1,5 +1,5 @@
 /* HotelFlow service worker — cache do app, modo offline e notificações push. */
-const VERSION = "hf-v1";
+const VERSION = "hf-v2";
 const STATIC_CACHE = `${VERSION}-static`;
 const PAGES_CACHE = `${VERSION}-pages`;
 const PRECACHE = ["/", "/offline.html", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png", "/icons/badge-72.png"];

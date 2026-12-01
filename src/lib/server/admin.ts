@@ -1,9 +1,14 @@
 import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { generateVAPIDKeys } from "web-push";
+import { normalizeSupabaseUrl } from "../env";
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL;
-const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
+const url = normalizeSupabaseUrl(process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL);
+const serviceKey = (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY || "")
+  .trim()
+  .replace(/^[A-Z0-9_]+\s*=\s*/, "")
+  .replace(/^["'`]+|["'`]+$/g, "")
+  .replace(/\s+/g, "");
 
 export const isPushConfigured = Boolean(url && serviceKey);
 
