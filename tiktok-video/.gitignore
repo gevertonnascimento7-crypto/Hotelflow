@@ -1,0 +1,6 @@
+node_modules/
+.modelos/
+.trabalho/
+public/producao/
+saida/*.mp4
+!saida/.gitkeep

@@ -1,0 +1,29 @@
+{
+  "name": "tiktok-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Produção automatizada de vídeos verticais para TikTok (Remotion + TypeScript + FFmpeg)",
+  "type": "module",
+  "scripts": {
+    "setup": "bash scripts/setup.sh",
+    "video": "tsx pipeline/produzir.ts",
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource/bebas-neue": "5.3.1",
+    "@fontsource/montserrat": "5.3.1",
+    "@remotion/cli": "4.0.549",
+    "@remotion/noise": "4.0.549",
+    "@remotion/transitions": "4.0.549",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.549"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  }
+}
