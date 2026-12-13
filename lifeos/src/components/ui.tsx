@@ -116,13 +116,25 @@ export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSel
 });
 
 export function Field({ label, hint, error, children, htmlFor, className }: { label: ReactNode; hint?: ReactNode; error?: string | null; children: ReactNode; htmlFor?: string; className?: string }) {
+  const note = error ? <p className="text-xs text-bad">{error}</p> : hint ? <p className="text-xs text-muted">{hint}</p> : null;
+  // Sem htmlFor, o rótulo envolve o controle (associação implícita, acessível a leitores de tela)
+  if (!htmlFor)
+    return (
+      <div className={cn("space-y-1.5", className)}>
+        <label className="block space-y-1.5">
+          <span className="block text-sm font-medium">{label}</span>
+          {children}
+        </label>
+        {note}
+      </div>
+    );
   return (
     <div className={cn("space-y-1.5", className)}>
       <label htmlFor={htmlFor} className="block text-sm font-medium">
         {label}
       </label>
       {children}
-      {error ? <p className="text-xs text-bad">{error}</p> : hint ? <p className="text-xs text-muted">{hint}</p> : null}
+      {note}
     </div>
   );
 }
