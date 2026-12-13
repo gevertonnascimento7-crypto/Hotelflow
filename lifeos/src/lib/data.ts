@@ -505,3 +505,14 @@ export function useInvalidate() {
   const qc = useQueryClient();
   return useCallback((...tables: string[]) => tables.forEach((t) => qc.invalidateQueries({ queryKey: [t] })), [qc]);
 }
+
+/** Insere ou atualiza tabelas de linha única por usuário (chave = user_id). Requer conexão. */
+export async function upsertSingle<T>(table: string, row: Row): Promise<T> {
+  const clean = { ...row };
+  delete clean.created_at;
+  delete clean.updated_at;
+  const { data, error } = await getSupabase().from(table).upsert(clean, { onConflict: "user_id" }).select().single();
+  if (error) throw error;
+  invalidate(table);
+  return data as T;
+}
