@@ -424,7 +424,7 @@ export default function DashboardPage() {
           {blocks.map((b) => {
             const el = render(b.id);
             return el ? (
-              <section key={b.id} className={cn("animate-fade-in", (b.id === "quick" || b.id === "finance" || b.id === "suggestions") && "md:col-span-2")}>
+              <section key={b.id} className={cn("animate-fade-in min-w-0", (b.id === "quick" || b.id === "finance" || b.id === "suggestions") && "md:col-span-2")}>
                 {el}
               </section>
             ) : null;

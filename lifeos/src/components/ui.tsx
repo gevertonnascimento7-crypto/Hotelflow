@@ -231,7 +231,7 @@ export function Stat({ label, value, hint, tone }: { label: ReactNode; value: Re
   return (
     <div className="min-w-0">
       <p className="truncate text-xs text-muted">{label}</p>
-      <p className={cn("truncate text-lg font-semibold tabular tracking-tight", tone === "good" && "text-good", tone === "bad" && "text-bad", tone === "warn" && "text-warn")}>{value}</p>
+      <p className={cn("break-words text-base font-semibold leading-tight tabular tracking-tight sm:text-lg", tone === "good" && "text-good", tone === "bad" && "text-bad", tone === "warn" && "text-warn")}>{value}</p>
       {hint ? <p className="truncate text-xs text-muted">{hint}</p> : null}
     </div>
   );

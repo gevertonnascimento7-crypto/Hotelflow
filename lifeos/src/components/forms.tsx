@@ -326,3 +326,23 @@ export function NoteQuickSheet({ open, onClose }: { open: boolean; onClose: () =
     />
   );
 }
+
+// ------------------------------------------------------------------ CRUD genérico
+
+/** Salvar (insert/update com detecção de conflito) e excluir com confirmação. */
+export function useCrud(table: string) {
+  const saveConflict = useSaveWithConflict();
+  const action = useAction();
+  const confirm = useConfirm();
+  return {
+    async save(row: { id: string; updated_at?: string | null } | null | undefined, values: Values, success = "Salvo.") {
+      if (row?.id) return saveConflict(table, row.id, values, row.updated_at ?? null, success);
+      return (await action(() => insertRow(table, values), success)) !== false;
+    },
+    async remove(id: string, what = "este item", text?: string) {
+      const ok = await confirm({ title: `Excluir ${what}?`, text: text ?? "Esta ação não pode ser desfeita.", confirm: "Excluir", danger: true });
+      if (!ok) return false;
+      return (await action(() => deleteRow(table, id), "Excluído.")) !== false;
+    },
+  };
+}

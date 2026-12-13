@@ -266,13 +266,13 @@ export function EntitySheet({
   onClose: () => void;
   title: string;
   fields: FieldDef[];
-  initial: Values;
+  initial: object;
   onSubmit: (values: Values) => Promise<unknown>;
   onDelete?: () => Promise<unknown>;
   submitLabel?: string;
   extra?: ReactNode;
 }) {
-  return open ? <EntitySheetInner {...{ onClose, title, fields, initial, onSubmit, onDelete, submitLabel, extra }} /> : null;
+  return open ? <EntitySheetInner {...{ onClose, title, fields, initial: initial as Values, onSubmit, onDelete, submitLabel, extra }} /> : null;
 }
 
 function EntitySheetInner({
