@@ -390,8 +390,20 @@ export async function rpc<T>(name: string, args: Record<string, unknown> = {}): 
 
 // ------------------------------------------------------------------ escrita
 
+/** Tabelas alteradas por gatilhos do banco quando outra muda. */
+const DEPENDENTS: Record<string, string[]> = {
+  goal_progress: ["goals"],
+  tasks: ["activity_log"],
+  projects: ["activity_log"],
+  project_stages: ["activity_log"],
+  notes: ["note_versions"],
+  prompts: ["prompt_versions"],
+  transactions: ["recurrences"],
+};
+
 function invalidate(table: string) {
   queryClient.invalidateQueries({ queryKey: [table] });
+  for (const t of DEPENDENTS[table] ?? []) queryClient.invalidateQueries({ queryKey: [t] });
   queryClient.invalidateQueries({ queryKey: ["rpc"] });
 }
 
