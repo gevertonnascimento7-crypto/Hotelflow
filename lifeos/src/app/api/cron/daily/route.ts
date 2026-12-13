@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import webpush from "web-push";
+import { sendNotification, setVapidDetails } from "web-push";
 import { adminClient } from "@/lib/server/admin";
 
 export const dynamic = "force-dynamic";
@@ -24,7 +24,7 @@ export async function GET(req: Request) {
   const pub = process.env.VAPID_PUBLIC_KEY?.trim();
   const priv = process.env.VAPID_PRIVATE_KEY?.trim();
   if (!pub || !priv) return NextResponse.json({ created, pushed: 0, push: "not_configured" });
-  webpush.setVapidDetails(process.env.VAPID_SUBJECT?.trim() || "mailto:admin@example.com", pub, priv);
+  setVapidDetails(process.env.VAPID_SUBJECT?.trim() || "mailto:admin@example.com", pub, priv);
 
   const since = new Date(Date.now() - 36 * 3600_000).toISOString();
   const { data: pending } = await sb
@@ -53,7 +53,7 @@ export async function GET(req: Request) {
     );
     for (const s of subs) {
       try {
-        await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 6 * 3600 });
+        await sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 6 * 3600 });
         pushed++;
       } catch (err) {
         const code = (err as { statusCode?: number }).statusCode;

@@ -25,6 +25,7 @@ export default function SearchPage() {
       <Input autoFocus placeholder="Busque em notas, tarefas, finanças, projetos, metas…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Pesquisar" />
       <div className="mt-4">
         {isFetching && <Spinner />}
+        {debounced.length < 2 && <p className="py-6 text-center text-sm text-muted">Busque em tarefas, lançamentos, metas, projetos, anotações, prompts, oportunidades, compras e planos de estudo. Digite ao menos 2 letras.</p>}
         {debounced.length >= 2 && data && !data.length && <Empty title="Nada encontrado" text="Tente outras palavras-chave." />}
         <div className="space-y-2">
           {data?.map((r) => (

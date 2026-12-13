@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import path from "node:path";
 
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -12,6 +13,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // O repositório tem outro app na raiz; o LifeOS é um projeto independente nesta pasta.
+  turbopack: { root: path.resolve(process.cwd()) },
+  outputFileTracingRoot: path.resolve(process.cwd()),
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

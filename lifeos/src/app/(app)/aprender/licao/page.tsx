@@ -29,7 +29,7 @@ function Content() {
   const [results, setResults] = useState<Result[]>([]);
   const [saved, setSaved] = useState(false);
   const { data: progress = [] } = useRows<LessonProgress>("lesson_progress", { filters: [["language", "eq", lang]] });
-  if (!lesson) return <><PageHeader title="Lição" back="/aprender/idiomas" /><Empty title="Lição não encontrada" /></>;
+  if (!lesson) return <><PageHeader title="Lição" back="/aprender/idiomas" /><Empty title="Lição não encontrada" text="Escolha uma lição na lista de idiomas." action={<Link href="/aprender/idiomas" className="text-accent">Ver lições de inglês e espanhol</Link>} /></>;
   const ex = lesson.exercises[step];
   const current = results[step];
   const finished = step >= lesson.exercises.length;

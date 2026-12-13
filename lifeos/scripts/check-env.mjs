@@ -2,6 +2,10 @@
 // - Bloqueia o build se a chave SECRETA estiver numa variável pública (NEXT_PUBLIC_),
 //   pois ela seria embutida no código enviado aos navegadores.
 // - Apenas avisa sobre valores ausentes ou mal formatados (o app mostra o diagnóstico).
+import { existsSync } from "node:fs";
+// Em máquinas locais as variáveis vêm de arquivos .env (na Vercel, do painel).
+for (const f of [".env.local", ".env"]) if (existsSync(f)) process.loadEnvFile(f);
+
 const pub = [process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY, process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, process.env.NEXT_PUBLIC_SUPABASE_URL];
 
 function role(v) {
@@ -23,7 +27,7 @@ if (pub.some((v) => /sb_secret_/.test(String(v ?? "")) || role(v) === "service_r
 
 const url = String(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").trim();
 if (!url) console.warn("[lifeos] Aviso: NEXT_PUBLIC_SUPABASE_URL não definida.");
-else if (!/^["'`]?(NEXT_PUBLIC_SUPABASE_URL=)?["'`]?https:\/\/[a-z0-9-]+\.supabase\.(co|in)\/?["'`]?$/i.test(url))
+else if (!/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(url) && !/^["'`]?(NEXT_PUBLIC_SUPABASE_URL=)?["'`]?https:\/\/[a-z0-9-]+\.supabase\.(co|in)\/?["'`]?$/i.test(url))
   console.warn("[lifeos] Aviso: NEXT_PUBLIC_SUPABASE_URL fora do formato https://SEU-PROJETO.supabase.co — o app tentará corrigir.");
 if (!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY && !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY)
   console.warn("[lifeos] Aviso: NEXT_PUBLIC_SUPABASE_ANON_KEY não definida.");
