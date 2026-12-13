@@ -46,7 +46,7 @@ function Content() {
   const [label, setLabel] = useState("");
   const [taskId, setTaskId] = useState(params.get("task") ?? "");
   const [projectId, setProjectId] = useState("");
-  const [planId, setPlanId] = useState("");
+  const [planId, setPlanId] = useState(params.get("plan") ?? "");
   const [run, setRun] = useState<Running | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const { data: tasks = [] } = useRows<Task>("tasks", { filters: [["status", "neq", "done"], ["parent_id", "is", null]], order: [["priority"]] });
