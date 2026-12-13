@@ -199,6 +199,15 @@ export function answer(question: string, d: LifeData, settings: ProfileSettings)
   switch (intent.key) {
     case "spend": {
       const p = financePlan(d, settings);
+      if (p.income <= 0)
+        return {
+          title: "Quanto você pode gastar",
+          lines: ["Ainda não há receitas registradas, então não dá para calcular uma margem de gastos.", p.committed > 0 ? `Despesas do mês já lançadas: ${money(p.committed)}.` : "Também não há despesas lançadas neste mês."],
+          bullets: ["Registre seu salário e outras receitas em Finanças → Lançamentos (ou como receita recorrente em Contas)."],
+          links: [{ label: "Lançar receita", href: "/financas/lancamentos" }],
+          sources: ["Lançamentos"],
+          nature: "registrado",
+        };
       return {
         title: "Quanto você pode gastar",
         lines: [
