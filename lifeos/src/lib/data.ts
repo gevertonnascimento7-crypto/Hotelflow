@@ -394,8 +394,8 @@ export async function rpc<T>(name: string, args: Record<string, unknown> = {}): 
 const DEPENDENTS: Record<string, string[]> = {
   goal_progress: ["goals"],
   tasks: ["activity_log"],
-  projects: ["activity_log"],
-  project_stages: ["activity_log"],
+  projects: ["activity_log", "tasks", "project_stages", "transactions", "notes", "files", "prompts", "opportunities"],
+  project_stages: ["activity_log", "tasks"],
   notes: ["note_versions"],
   prompts: ["prompt_versions"],
   transactions: ["recurrences"],

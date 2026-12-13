@@ -120,6 +120,7 @@ export function TransactionSheet({
       is_fixed: v.kind === "expense" ? !!v.is_fixed : false,
       project_id: v.project_id,
       goal_id: v.goal_id,
+      wishlist_id: tx?.wishlist_id ?? defaults?.wishlist_id ?? null,
       notes: v.notes || null,
     };
     if (v.kind === "transfer" && (!v.account_id || v.account_id === v.to_account_id)) {

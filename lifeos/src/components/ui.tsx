@@ -44,7 +44,7 @@ export function IconButton({ label, className, children, ...rest }: ButtonHTMLAt
       type="button"
       aria-label={label}
       title={label}
-      className={cn("inline-flex size-9 shrink-0 items-center justify-center rounded-xl text-muted transition hover:bg-subtle hover:text-fg active:scale-95", className)}
+      className={cn("inline-flex size-9 shrink-0 items-center justify-center rounded-xl text-muted transition hover:bg-subtle hover:text-fg active:scale-95 disabled:pointer-events-none disabled:opacity-30", className)}
       {...rest}
     >
       {children}
