@@ -9,7 +9,7 @@ import { Button, Card, CardTitle, Loading, Notice, PageHeader, Progress, Stat } 
 import { HEALTH_DISCLAIMER } from "@/content/health";
 import { ageFrom, bmi, bmiLabel, bmr, sumMacros, suggestTargets, tdee } from "@/lib/calc/health";
 import { insertRow, upsertSingle } from "@/lib/data";
-import { num } from "@/lib/format";
+import { addDays, num } from "@/lib/format";
 import { useLifeData } from "@/lib/life-data";
 import { ACTIVITY, opts, PHYS_GOAL } from "@/lib/labels";
 import type { HealthProfile } from "@/lib/types";
@@ -45,7 +45,7 @@ export default function HealthPage() {
   const todayMeals = d.meals.filter((m) => m.date === d.today);
   const tot = sumMacros(todayMeals);
   const water = d.water.filter((w) => w.date === d.today).reduce((s, w) => s + w.ml, 0);
-  const weekWorkouts = d.sessions.filter((s) => s.date > new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10)).length;
+  const weekWorkouts = d.sessions.filter((s) => s.date > addDays(d.today, -7)).length;
 
   return (
     <div>

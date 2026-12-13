@@ -3,6 +3,7 @@
 import { ChevronLeft, ChevronRight, Download, Printer } from "lucide-react";
 import { useMemo, useState } from "react";
 import { BarChart, HBarList, SERIES } from "@/components/charts";
+import { useAuth } from "@/components/providers";
 import { Card, CardTitle, IconButton, Loading, Notice, PageHeader, Segmented, Stat } from "@/components/ui";
 import { fmtMinutes, money, todayISO } from "@/lib/format";
 import { useLifeData } from "@/lib/life-data";
@@ -17,10 +18,12 @@ function delta(a: number, b: number, unit = "") {
 
 export default function ReportsPage() {
   const d = useLifeData();
+  const { settings } = useAuth();
+  const wso = settings.week_starts_on ?? 0;
   const [kind, setKind] = useState<Period>("month");
   const [anchor, setAnchor] = useState(todayISO());
-  const range = periodRange(kind, anchor);
-  const prevRange = periodRange(kind, shiftAnchor(kind, anchor, -1));
+  const range = periodRange(kind, anchor, wso);
+  const prevRange = periodRange(kind, shiftAnchor(kind, anchor, -1), wso);
   const isFuture = range.from > d.today;
 
   const m = useMemo(() => (d.loading ? null : metrics(d, range.from, range.to)), [d, range.from, range.to]);

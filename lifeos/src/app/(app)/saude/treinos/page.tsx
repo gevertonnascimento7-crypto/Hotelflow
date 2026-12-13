@@ -93,7 +93,7 @@ function ActiveSession({ session, plan, items, exercises, sets, sessions }: { se
   const confirm = useConfirm();
   const [extra, setExtra] = useState<string[]>([]);
   const [rest, setRest] = useState<{ until: number; total: number } | null>(null);
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState(() => Date.now());
   const [finish, setFinish] = useState(false);
   const mine = sets.filter((s) => s.session_id === session.id);
   const exIds = [...new Set([...items.map((i) => i.exercise_id), ...mine.map((s) => s.exercise_id), ...extra])];

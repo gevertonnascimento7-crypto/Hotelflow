@@ -47,7 +47,14 @@ function Content() {
   const [taskId, setTaskId] = useState(params.get("task") ?? "");
   const [projectId, setProjectId] = useState("");
   const [planId, setPlanId] = useState(params.get("plan") ?? "");
-  const [run, setRun] = useState<Running | null>(null);
+  const [run, setRun] = useState<Running | null>(() => {
+    try {
+      const raw = localStorage.getItem(KEY(uid));
+      return raw ? (JSON.parse(raw) as Running) : null;
+    } catch {
+      return null;
+    }
+  });
   const [now, setNow] = useState(() => Date.now());
   const { data: tasks = [] } = useRows<Task>("tasks", { filters: [["status", "neq", "done"], ["parent_id", "is", null]], order: [["priority"]] });
   const { data: projects = [] } = useProjects();
@@ -55,10 +62,6 @@ function Content() {
   const since = addDays(todayISO(), -6);
   const { data: entries = [], isLoading } = useRows<TimeEntry>("time_entries", { filters: [["started_at", "gte", `${since}T00:00:00Z`]], order: [["started_at", false]] });
 
-  useEffect(() => {
-    const raw = localStorage.getItem(KEY(uid));
-    if (raw) setRun(JSON.parse(raw) as Running);
-  }, [uid]);
   useEffect(() => {
     if (run) localStorage.setItem(KEY(uid), JSON.stringify(run));
     else localStorage.removeItem(KEY(uid));

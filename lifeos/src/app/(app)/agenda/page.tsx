@@ -42,7 +42,7 @@ function Content() {
   const title = view === "day" ? fmtLongDate(date) : view === "week" ? `Semana de ${fmtDate(startOfWeek(date, wso))}` : view === "month" ? fmtMonth(date.slice(0, 7)) : date.slice(0, 4);
   const conflicts = scheduleConflicts(d, view === "day" ? date : startOfWeek(date, wso), view === "day" ? 1 : 7);
 
-  const DayList = ({ day }: { day: string }) => {
+  const dayList = (day: string) => {
     const it = dayItems(d, day);
     if (!it.count) return <p className="text-sm text-muted">Dia livre.</p>;
     return (
@@ -71,13 +71,13 @@ function Content() {
           {conflicts.map((c, i) => <p key={i} className="text-sm text-warn">{fmtDate(c.date)}: “{c.a}” e “{c.b}”</p>)}
         </Card>
       )}
-      {view === "day" && <Card><DayList day={date} /></Card>}
+      {view === "day" && <Card>{dayList(date)}</Card>}
       {view === "week" && (
         <div className="space-y-2">
           {Array.from({ length: 7 }, (_, i) => addDays(startOfWeek(date, wso), i)).map((day) => (
             <Card key={day} className={cn(day === d.today && "ring-1 ring-accent")}>
               <button className="mb-2 text-sm font-medium first-letter:uppercase" onClick={() => { setDate(day); setView("day"); }}>{fmtLongDate(day)}</button>
-              <DayList day={day} />
+              {dayList(day)}
             </Card>
           ))}
         </div>

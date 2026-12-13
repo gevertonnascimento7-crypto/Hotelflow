@@ -28,12 +28,8 @@ export default function TimesheetPage() {
   const action = useAction();
   const crud = useCrud("work_logs");
   const [month, setMonth] = useState(today.slice(0, 7));
-  const [mode, setMode] = useState<"paid" | "bank">("paid");
+  const [mode, setMode] = useState<"paid" | "bank">(() => (localStorage.getItem("lifeos-overtime-mode") === "bank" ? "bank" : "paid"));
   const [edit, setEdit] = useState<{ date: string; log?: WorkLog } | null>(null);
-  useEffect(() => {
-    const m = localStorage.getItem("lifeos-overtime-mode");
-    if (m === "bank" || m === "paid") setMode(m);
-  }, []);
   const { data: jobs = [], isLoading } = useRows<Job>("jobs", { filters: [["is_current", "eq", true]] });
   const job = jobs[0];
   const { data: logs = [] } = useRows<WorkLog>("work_logs", { filters: [["job_id", "eq", job?.id ?? "00000000-0000-0000-0000-000000000000"]], order: [["date"]] }, { enabled: !!job });

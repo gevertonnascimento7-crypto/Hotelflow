@@ -154,7 +154,7 @@ export function useSyncStatus() {
     () => serverSnap,
   );
 }
-function useOutbox(): OutboxEntry[] {
+export function useOutbox(): OutboxEntry[] {
   return useSyncExternalStore(
     (cb) => {
       listeners.add(cb);
@@ -253,6 +253,16 @@ export async function resolveConflict(c: ConflictEntry, keep: "mine" | "server")
 export async function discardFailed(f: FailedEntry) {
   await idb.del("failed", f.seq!);
   await reloadOutbox();
+}
+
+/** Recoloca um item que falhou na fila e tenta enviar de novo. */
+export async function retryFailed(f: FailedEntry) {
+  const { seq, ...entry } = f.entry;
+  void seq;
+  await idb.add("outbox", entry);
+  await idb.del("failed", f.seq!);
+  await reloadOutbox();
+  return syncOutbox();
 }
 
 export function initOutbox() {

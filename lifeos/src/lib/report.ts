@@ -11,9 +11,9 @@ import type { LifeData } from "./life-data";
 
 export type Period = "week" | "month" | "year";
 
-export function periodRange(kind: Period, anchor: string): { from: string; to: string; label: string } {
+export function periodRange(kind: Period, anchor: string, weekStartsOn: 0 | 1 = 0): { from: string; to: string; label: string } {
   if (kind === "week") {
-    const from = startOfWeek(anchor, 1);
+    const from = startOfWeek(anchor, weekStartsOn);
     const to = addDays(from, 6);
     return { from, to, label: `Semana de ${fmtDate(from)} a ${fmtDate(to)}` };
   }
