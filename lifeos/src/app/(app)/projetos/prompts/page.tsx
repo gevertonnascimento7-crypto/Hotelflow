@@ -142,7 +142,7 @@ function Versions({ prompt, onClose, onCopy }: { prompt: Prompt; onClose: () => 
       {isLoading ? <Loading /> : !versions.length ? <p className="text-sm text-muted">Ainda não há versões anteriores.</p> : (
         <ul className="space-y-2">
           {versions.map((v) => (
-            <li key={v.id} className="rounded-lg border border-line p-2">
+            <li key={v.id} className="rounded-lg border border-border p-2">
               <button className="w-full text-left" onClick={() => setSel(sel === v.id ? null : v.id)} aria-expanded={sel === v.id}>
                 <span className="text-sm font-medium">v{v.version} · {v.title}</span>
                 <span className="block text-xs text-muted">substituída em {fmtDateTime(v.created_at)}</span>

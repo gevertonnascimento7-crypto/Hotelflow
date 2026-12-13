@@ -225,3 +225,8 @@ export function uuid(): string {
 export function fmtMinutes(min: number): string {
   return fmtHours(min / 60);
 }
+
+/** Minúsculas sem acentos, para buscas tolerantes. */
+export function fold(s: string): string {
+  return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+}

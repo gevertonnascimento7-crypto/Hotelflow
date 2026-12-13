@@ -188,7 +188,7 @@ function Kanban({ project, stages, tasks }: { project: Project; stages: ProjectS
                   {list.map((t) => {
                     const subs = subCount(t.id);
                     return (
-                      <li key={t.id} className="rounded-lg border border-line p-2">
+                      <li key={t.id} className="rounded-lg border border-border p-2">
                         <button className="block w-full text-left" onClick={() => setSheet({ task: t })}>
                           <span className={cn("text-sm", t.status === "done" && "text-muted line-through")}>{t.title}</span>
                           <span className="block text-xs text-muted">
@@ -245,7 +245,7 @@ function Stages({ project, stages, tasks }: { project: Project; stages: ProjectS
       <Card>
         <CardTitle action={<Button size="sm" variant="ghost" icon={<Plus className="size-4" />} onClick={() => setSheet(null)}>Etapa</Button>}>Linha do tempo</CardTitle>
         {!stages.length ? <p className="text-sm text-muted">Divida o projeto em etapas com datas previstas. Tarefas podem ser ligadas a cada etapa.</p> : (
-          <ol className="relative ml-2 border-l border-line">
+          <ol className="relative ml-2 border-l border-border">
             {stages.map((s, i) => {
               const tk = tasks.filter((t) => t.stage_id === s.id);
               const late = !s.done && s.due_date && s.due_date < today;
@@ -254,7 +254,7 @@ function Stages({ project, stages, tasks }: { project: Project; stages: ProjectS
                   <button
                     aria-label={s.done ? `Reabrir etapa ${s.name}` : `Concluir etapa ${s.name}`}
                     onClick={() => action(() => updateRow("project_stages", s.id, { done: !s.done }, s.updated_at))}
-                    className={cn("absolute -left-[11px] grid size-5 place-items-center rounded-full border", s.done ? "border-good bg-good text-white" : "border-line bg-surface")}
+                    className={cn("absolute -left-[11px] grid size-5 place-items-center rounded-full border", s.done ? "border-good bg-good text-white" : "border-border bg-surface")}
                   >
                     {s.done && <Check className="size-3" />}
                   </button>
@@ -313,7 +313,7 @@ function Money({ project, txs }: { project: Project; txs: Transaction[] }) {
       <Card>
         <CardTitle>Lançamentos do projeto</CardTitle>
         {!txs.length ? <p className="text-sm text-muted">Registre gastos e receitas ligados a este projeto. Eles também entram nas suas finanças.</p> : (
-          <ul className="divide-y divide-line">
+          <ul className="divide-y divide-border">
             {txs.map((t) => (
               <li key={t.id}>
                 <button className="flex w-full items-center justify-between gap-2 py-2 text-left" onClick={() => setSheet({ tx: t, kind: t.kind === "income" ? "income" : "expense" })}>
@@ -344,7 +344,7 @@ function Notes({ project }: { project: Project }) {
     <Card>
       <CardTitle action={<Button size="sm" variant="ghost" icon={<Plus className="size-4" />} onClick={create}>Nota</Button>}>Notas do projeto</CardTitle>
       {isLoading ? <Loading /> : !notes.length ? <p className="text-sm text-muted">Ideias, decisões e referências do projeto ficam no Segundo Cérebro, ligadas a ele.</p> : (
-        <ul className="divide-y divide-line">
+        <ul className="divide-y divide-border">
           {notes.map((n) => (
             <li key={n.id}>
               <Link href={`/cerebro/${n.id}`} className="flex items-start gap-2 py-2">
@@ -396,7 +396,7 @@ function Files({ project }: { project: Project }) {
       <input ref={input} type="file" className="hidden" aria-label="Escolher arquivo" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void upload(f); }} />
       <p className="mb-2 text-xs text-muted">Privados: guardados no seu armazenamento, abertos só por links temporários. Máximo de 10 MB por arquivo. Enviar exige conexão.</p>
       {isLoading ? <Loading /> : !files.length ? <p className="text-sm text-muted">Nenhum arquivo.</p> : (
-        <ul className="divide-y divide-line">
+        <ul className="divide-y divide-border">
           {files.map((f) => (
             <li key={f.id} className="flex items-center justify-between gap-2 py-2">
               <button className="min-w-0 text-left" onClick={() => open(f)}>
